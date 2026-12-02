@@ -1,0 +1,15 @@
+@startuml
+actor Librarian
+participant UI
+participant Application
+database SQLite
+Librarian -> UI : return loan
+UI -> Application : return(loanId)
+Application -> SQLite : find loan
+alt active
+Application -> SQLite : set returned date and increment stock
+Application --> UI : confirmed
+else missing/already returned
+Application --> UI : error, no stock change
+end
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+actor Librarian
+participant UI
+participant Application
+database SQLite
+Librarian -> UI : submit checkout
+UI -> Application : checkout(book, member)
+Application -> SQLite : validate records, stock, active loans
+alt valid
+Application -> SQLite : insert loan and decrement stock
+Application --> UI : success and due date
+else invalid/unavailable/limit
+Application --> UI : error, no stock change
+end
+@enduml

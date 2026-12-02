@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+actor Librarian
+actor Manager
+rectangle LMS { usecase "Maintain catalogue" as A; usecase "Register member" as B; usecase "Checkout book" as C; usecase "Return book" as D; usecase "Review circulation" as E }
+Librarian --> A
+Librarian --> B
+Librarian --> C
+Librarian --> D
+Librarian --> E
+Manager --> E
+@enduml

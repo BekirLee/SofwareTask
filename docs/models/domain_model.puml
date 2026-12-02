@@ -1,0 +1,7 @@
+@startuml
+class Book { bookId; isbn; title; author; category; totalCopies; availableCopies }
+class Member { memberId; fullName; email; joinedOn }
+class Loan { loanId; borrowedOn; dueOn; returnedOn }
+Book "1" -- "0..*" Loan
+Member "1" -- "0..*" Loan
+@enduml

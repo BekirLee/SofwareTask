@@ -1,0 +1,7 @@
+@startuml
+[*] --> Active : checkout
+Active --> Overdue : due date passes, not returned
+Active --> Returned : return
+Overdue --> Returned : return
+Returned --> [*]
+@enduml

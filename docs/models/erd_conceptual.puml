@@ -1,0 +1,7 @@
+@startuml
+entity Book
+entity Member
+entity Loan
+Book ||--o{ Loan
+Member ||--o{ Loan
+@enduml

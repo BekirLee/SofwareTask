@@ -1,0 +1,5 @@
+@startuml
+[Browser] --> [Flask Routes]
+[Flask Routes] --> [Validation and Circulation Rules]
+[Validation and Circulation Rules] --> [SQLite Database]
+@enduml

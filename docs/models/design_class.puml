@@ -1,0 +1,11 @@
+@startuml
+class Book { -id:int; -isbn:str; -title:str; -author:str; -total_copies:int; -available_copies:int }
+class Member { -id:int; -full_name:str; -email:str }
+class Loan { -id:int; -borrowed_on:date; -due_on:date; -returned_on:date }
+class LibraryApp { +add_book(); +register_member(); +checkout(); +return_book(); +search_books() }
+LibraryApp ..> Book
+LibraryApp ..> Member
+LibraryApp ..> Loan
+Book "1" -- "0..*" Loan
+Member "1" -- "0..*" Loan
+@enduml
